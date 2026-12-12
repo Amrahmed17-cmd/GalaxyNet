@@ -52,18 +52,15 @@ def load_split(csv_path, image_dir):
     return image_paths, df["label"].tolist()
 
 
+
 def preprocess_image(path, label):
     image = tf.io.read_file(path)
-    image = tf.io.decode_image(
-        image,
-        channels=3,
-        expand_animations=False
-    )
+    image = tf.io.decode_image(image, channels=3, expand_animations=False)
     image.set_shape([None, None, 3])
     image = tf.image.resize(image, IMAGE_SIZE)
-    image = tf.cast(image, tf.float32) / 255.0
-
+    image = tf.keras.applications.mobilenet_v2.preprocess_input(image)
     return image, label
+
 
 
 def create_dataset(paths, labels, shuffle=False):

@@ -43,5 +43,5 @@ def test_image_values(data):
     images, _ = next(iter(data["val_ds"]))
 
     assert images.dtype == tf.float32
-    assert float(tf.reduce_min(images)) >= 0
+    assert float(tf.reduce_min(images)) >= -1
     assert float(tf.reduce_max(images)) <= 1
